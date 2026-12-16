@@ -16,7 +16,7 @@ onMounted(() => cart.refresh())
       <div v-else class="co">
         <div class="panel">
           <div class="line" v-for="l in cart.lines" :key="l.product_id + l.color">
-            <router-link class="th" :to="`/bag/${l.slug}`"><BagPic :src="l.image" :art="l.art" :tone="l.tone" :alt="l.name" /></router-link>
+            <router-link class="th" :to="`/bag/${l.slug}`"><BagPic :src="l.image" :art="l.art" :tone="l.tone" :pattern="l.pattern" :alt="l.name" /></router-link>
             <div>
               <router-link :to="`/bag/${l.slug}`" style="font-weight:700;text-decoration:none">{{ l.name }}</router-link>
               <div class="muted" style="font-size:14px">{{ l.color ? l.color + ' · ' : '' }}{{ money(l.price) }}</div>

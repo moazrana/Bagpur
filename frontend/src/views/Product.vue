@@ -54,12 +54,12 @@ const buyNow = () => { if (cart.add(p.value, color.value, qty.value)) router.pus
       <div v-if="error" class="empty"><h3>{{ error }}</h3><router-link class="btn dark sm" to="/shop">Browse all bags</router-link></div>
       <div v-else-if="!p" class="pd"><div class="skel" style="aspect-ratio:1"></div><div class="skel" style="aspect-ratio:auto;height:400px"></div></div>
       <template v-else>
-        <div class="crumbs"><router-link to="/">Home</router-link> / <router-link to="/shop">Shop</router-link> / <router-link :to="{ path: '/shop', query: { category: p.category } }">{{ p.category }}</router-link> / {{ p.name }}</div>
+        <div class="crumbs"><router-link to="/">Home</router-link> / <router-link to="/shop">Shop</router-link> / <router-link :to="{ path: '/shop', query: { line: p.line === 'local' ? 'local' : 'leather' } }">{{ p.line === 'local' ? 'Local bags' : 'Leather bags' }}</router-link> / <router-link :to="{ path: '/shop', query: { line: p.line === 'local' ? 'local' : 'leather', category: p.category } }">{{ p.category }}</router-link> / {{ p.name }}</div>
         <div class="pd">
           <div>
             <div class="galwrap">
               <div class="gal" ref="gal" @scroll.passive="onScroll" tabindex="0" @keydown.right="go(shown + 1)" @keydown.left="go(shown - 1)" aria-label="Photos">
-                <div v-for="(im, i) in pics" :key="i"><BagPic :src="im.url" :art="p.art" :tone="p.tone" :alt="`${p.name}, photo ${i + 1}`" :eager="i === 0" /></div>
+                <div v-for="(im, i) in pics" :key="i"><BagPic :src="im.url" :art="p.art" :tone="p.tone" :pattern="p.pattern" :alt="`${p.name}, photo ${i + 1}`" :eager="i === 0" /></div>
               </div>
               <template v-if="pics.length > 1">
                 <button class="galnav l" @click="go(shown - 1)" aria-label="Previous photo">‹</button>
@@ -67,12 +67,12 @@ const buyNow = () => { if (cart.add(p.value, color.value, qty.value)) router.pus
               </template>
             </div>
             <div class="thumbs" v-if="pics.length > 1">
-              <button v-for="(im, i) in pics" :key="i" :class="{ on: i === shown }" @click="go(i)" :aria-label="`Photo ${i + 1}`"><BagPic :src="im.url" :art="p.art" :tone="p.tone" alt="" /></button>
+              <button v-for="(im, i) in pics" :key="i" :class="{ on: i === shown }" @click="go(i)" :aria-label="`Photo ${i + 1}`"><BagPic :src="im.url" :art="p.art" :tone="p.tone" :pattern="p.pattern" alt="" /></button>
             </div>
           </div>
           <div class="pdinfo">
             <span v-if="p.is_premium" class="prem in"><span v-html="PREM" style="display:contents"></span>Premium</span>
-            <span class="muted" style="font-weight:600">{{ p.category }}</span>
+            <span class="muted ct" style="font-weight:700;display:flex;gap:8px;align-items:center"><span class="ln" :class="p.line === 'local' ? 'local' : 'leather'">{{ p.line === 'local' ? 'Local bag' : 'Pure leather' }}</span>{{ p.category }}</span>
             <h1 style="font-size:clamp(32px,4vw,46px)">{{ p.name }}</h1>
             <div class="price"><b>{{ money(p.price) }}</b><template v-if="off"><s>{{ money(p.compare_price) }}</s><span class="badge warn">Save {{ money(p.compare_price - p.price) }}</span></template></div>
             <span class="stock" :class="p.stock <= 3 ? 'low' : 'in'">{{ p.stock === 0 ? 'Sold out. Message us to reserve the next one.' : p.stock <= 3 ? `Only ${p.stock} left in stock` : 'In stock, ready to ship' }}</span>

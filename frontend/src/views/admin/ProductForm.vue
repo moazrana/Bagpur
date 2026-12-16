@@ -7,7 +7,7 @@ import BagPic from '../../components/BagPic.vue'
 const route = useRoute()
 const router = useRouter()
 const isNew = computed(() => !route.params.id)
-const f = reactive({ name: '', category: '', price: '', compare_price: '', stock: 5, description: '', materials: '', dimensions: '', colors: '', features: '', art: 'satchel', tone: '#8a4a26', is_featured: false, is_premium: false, is_active: true })
+const f = reactive({ name: '', category: '', line: 'leather', pattern: '', price: '', compare_price: '', stock: 5, description: '', materials: '', dimensions: '', colors: '', features: '', art: 'satchel', tone: '#8a4a26', is_featured: false, is_premium: false, is_active: true })
 const images = ref([])
 const queued = ref([])
 const cats = ref([])
@@ -76,6 +76,10 @@ async function save() {
   <div class="ahead"><h1>{{ isNew ? 'Add a bag' : 'Edit ' + f.name }}</h1></div>
   <form class="panel form" @submit.prevent="save" novalidate>
     <div class="f2">
+      <label>Collection<select v-model="f.line"><option value="leather">Leather bags (genuine leather)</option><option value="local">Local bags (ralli, ajrak, truck art, jute…)</option></select></label>
+      <span></span>
+    </div>
+    <div class="f2">
       <label>Bag name<input v-model="f.name" maxlength="120" placeholder="e.g. Heritage Satchel" /></label>
       <label>Type<input v-model="f.category" maxlength="60" list="acats" placeholder="Satchel, Tote, Backpack…" /><datalist id="acats"><option v-for="c in cats" :key="c" :value="c" /></datalist></label>
     </div>
@@ -86,7 +90,7 @@ async function save() {
     </div>
     <label>Description<textarea v-model="f.description" maxlength="3000" placeholder="What makes this bag special? Who is it for?"></textarea></label>
     <div class="f2">
-      <label>Leather and materials<input v-model="f.materials" maxlength="250" placeholder="Full-grain cowhide, brass hardware, cotton lining" /></label>
+      <label>Materials<input v-model="f.materials" maxlength="250" placeholder="Full-grain cowhide, brass hardware, cotton lining" /></label>
       <label>Size<input v-model="f.dimensions" maxlength="120" placeholder="38 × 28 × 12 cm" /></label>
     </div>
     <label>Colours <span class="hint">separate with commas, e.g. Cognac, Dark brown, Black</span><input v-model="f.colors" maxlength="400" /></label>
@@ -103,10 +107,11 @@ async function save() {
         <span class="hint">{{ upMsg }}</span>
       </div>
     </div>
-    <div class="f3" style="align-items:end">
+    <div class="f3" style="align-items:end;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
       <label>Drawing if there's no photo<select v-model="f.art"><option value="satchel">Satchel</option><option value="tote">Tote</option><option value="backpack">Backpack</option><option value="crossbody">Crossbody</option><option value="duffel">Duffel</option><option value="clutch">Clutch / wallet</option></select></label>
-      <label>Leather colour for the drawing<input v-model="f.tone" type="color" style="height:48px;padding:4px" /></label>
-      <div class="th" style="width:90px;height:90px"><BagPic :art="f.art" :tone="f.tone" alt="Preview" /></div>
+      <label>Colour for the drawing<input v-model="f.tone" type="color" style="height:48px;padding:4px" /></label>
+      <label>Print for the drawing<select v-model="f.pattern"><option value="">Plain (leather)</option><option value="ralli">Ralli patchwork</option><option value="ajrak">Ajrak</option><option value="truck">Truck art</option><option value="jute">Jute weave</option><option value="kilim">Kilim</option></select></label>
+      <div class="th" style="width:90px;height:90px"><BagPic :art="f.art" :tone="f.tone" :pattern="f.pattern" alt="Preview" /></div>
     </div>
     <label class="check"><input type="checkbox" v-model="f.is_featured" /> Bestseller (shows first and on the home page)</label>
     <label class="check"><input type="checkbox" v-model="f.is_premium" /> Premium (gold tag, Premium filter, home page spotlight)</label>

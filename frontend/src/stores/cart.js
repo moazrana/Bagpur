@@ -47,7 +47,7 @@ export const useCart = defineStore('cart', {
       if (add < 1) { useShop().toast(`You already have all ${max} in your cart`); return true }
       const l = this.lines.find((x) => x.product_id === p.id && x.color === (color || ''))
       if (l) l.qty += add
-      else this.lines.push({ product_id: p.id, slug: p.slug, name: p.name, price: p.price, color: color || '', qty: add, stock: p.stock, image: p.images?.[0]?.url || '', art: p.art, tone: p.tone, premium: p.is_premium })
+      else this.lines.push({ product_id: p.id, slug: p.slug, name: p.name, price: p.price, color: color || '', qty: add, stock: p.stock, image: p.images?.[0]?.url || '', art: p.art, tone: p.tone, pattern: p.pattern || '', premium: p.is_premium })
       this.save()
       useShop().toast(add < qty ? `Only ${max} available, added ${add}` : 'Added to your cart')
       return true
@@ -67,7 +67,7 @@ export const useCart = defineStore('cart', {
         const by = Object.fromEntries(list.map((p) => [p.id, p]))
         this.lines = this.lines.filter((l) => by[l.product_id]).map((l) => {
           const p = by[l.product_id]
-          return { ...l, name: p.name, slug: p.slug, price: p.price, stock: p.stock, image: p.images?.[0]?.url || '', art: p.art, tone: p.tone, premium: p.is_premium }
+          return { ...l, name: p.name, slug: p.slug, price: p.price, stock: p.stock, image: p.images?.[0]?.url || '', art: p.art, tone: p.tone, pattern: p.pattern || '', premium: p.is_premium }
         })
         this.save()
         if (this.coupon) await this.applyCoupon(this.coupon.code).catch(() => { this.coupon = null })

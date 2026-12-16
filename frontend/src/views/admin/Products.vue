@@ -10,7 +10,7 @@ const err = ref('')
 const armed = ref(null)
 const loading = ref(true)
 onMounted(async () => { try { list.value = await api('/admin/products', { admin: true }) } catch (e) { err.value = e.message } loading.value = false })
-const shown = computed(() => { const t = q.value.toLowerCase(); return list.value.filter((p) => !t || (p.name + ' ' + p.category).toLowerCase().includes(t)) })
+const shown = computed(() => { const t = q.value.toLowerCase(); return list.value.filter((p) => !t || (p.name + ' ' + p.category + ' ' + (p.line || '')).toLowerCase().includes(t)) })
 async function del(p) {
   if (armed.value !== p.id) { armed.value = p.id; setTimeout(() => { if (armed.value === p.id) armed.value = null }, 4000); return }
   try { await api('/admin/products/' + p.id, { method: 'DELETE', admin: true }); list.value = list.value.filter((x) => x.id !== p.id) } catch (e) { err.value = e.message }
@@ -32,10 +32,10 @@ async function toggle(p) {
   <div v-else-if="!list.length" class="empty"><h3>No bags yet</h3><p class="muted">Add your first bag with photos, price and details.</p><router-link class="btn gold" to="/admin/products/new">Add a bag</router-link></div>
   <div style="display:grid;gap:10px">
     <div class="arow" v-for="p in shown" :key="p.id" :style="p.is_active ? '' : 'opacity:.6'">
-      <div class="th"><BagPic :src="p.images?.[0]?.url" :art="p.art" :tone="p.tone" :alt="p.name" /></div>
+      <div class="th"><BagPic :src="p.images?.[0]?.url" :art="p.art" :tone="p.tone" :pattern="p.pattern" :alt="p.name" /></div>
       <div>
         <b>{{ p.name }}</b>
-        <div class="muted" style="font-size:14px">{{ p.category }} · {{ money(p.price) }} · <span :style="p.stock <= 3 ? 'color:var(--bad)' : ''">{{ p.stock === 0 ? 'sold out' : p.stock + ' in stock' }}</span>{{ p.is_featured ? ' · bestseller' : '' }}{{ p.is_premium ? ' · premium' : '' }}{{ p.is_active ? '' : ' · hidden from shop' }}</div>
+        <div class="muted" style="font-size:14px">{{ p.line === 'local' ? 'Local' : 'Leather' }} · {{ p.category }} · {{ money(p.price) }} · <span :style="p.stock <= 3 ? 'color:var(--bad)' : ''">{{ p.stock === 0 ? 'sold out' : p.stock + ' in stock' }}</span>{{ p.is_featured ? ' · bestseller' : '' }}{{ p.is_premium ? ' · premium' : '' }}{{ p.is_active ? '' : ' · hidden from shop' }}</div>
       </div>
       <div class="acts">
         <a class="btn ghost sm" :href="`/bag/${p.slug}`" target="_blank">View</a>

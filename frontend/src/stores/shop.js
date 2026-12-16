@@ -15,7 +15,7 @@ export const useShop = defineStore('shop', {
     async load() {
       try { this.settings = { ...this.settings, ...(await api('/settings')) } } catch {}
       this.loaded = true
-      document.title = `${this.settings.shop_name} | Handmade leather bags`
+      document.title = `${this.settings.shop_name} | Leather bags and local bags`
     },
     toast(msg) {
       this.toastMsg = msg

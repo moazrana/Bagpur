@@ -2,9 +2,9 @@
 import { computed } from 'vue'
 import { bagSVG } from '../lib/bagArt'
 
-const props = defineProps({ src: String, art: String, tone: String, alt: { type: String, default: '' }, eager: Boolean })
+const props = defineProps({ src: String, art: String, tone: String, pattern: String, alt: { type: String, default: '' }, eager: Boolean })
 const safe = computed(() => (props.src && (props.src.startsWith('/storage/') || props.src.startsWith('https://')) ? props.src : ''))
-const svg = computed(() => bagSVG(props.art, props.tone, props.alt || 'Leather bag'))
+const svg = computed(() => bagSVG(props.art, props.tone, props.alt || 'Bag', props.pattern))
 </script>
 
 <template>

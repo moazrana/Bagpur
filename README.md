@@ -1,6 +1,8 @@
-# BagPur leather bag store
+# BagPur leather and local bag store
 
-A complete ecommerce store for handmade leather bags.
+A complete ecommerce store for handmade leather bags and local bags (ralli, ajrak, truck art, jute, kilim).
+Every product belongs to a collection (`line`: `leather` or `local`); the shop has a Leather / Local switch
+(`/shop?line=local`) and local bags can get a printed drawing (`pattern`) when they have no photo.
 
 - `backend/` Laravel 13 REST API (PHP 8.3, MySQL 8, Sanctum tokens for the admin)
 - `frontend/` Vue 3 + Vite + Vue Router + Pinia (storefront and admin panel in one app)
@@ -43,8 +45,8 @@ npm install
 npm run dev            # http://localhost:5173, proxies /api and /storage to :8010
 ```
 
-The seeder creates the admin user from `ADMIN_EMAIL` / `ADMIN_PASSWORD` and six sample bags
-(only if there are no products yet). Replace the sample bags in Admin → Products.
+The seeder creates the admin user from `ADMIN_EMAIL` / `ADMIN_PASSWORD` and six sample leather bags
+(only if there are no products yet), plus six sample local bags once (tracked by the `seeded_local` setting). Replace the sample bags in Admin → Products.
 
 ## Deploy (Docker)
 

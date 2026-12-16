@@ -99,7 +99,7 @@ async function place() {
         <div class="summary">
           <h3>Your order</h3>
           <div class="line" v-for="l in cart.lines" :key="l.product_id + l.color" style="grid-template-columns:60px 1fr auto;padding:8px 0">
-            <div class="th" style="width:60px;height:60px;position:relative"><BagPic :src="l.image" :art="l.art" :tone="l.tone" :alt="l.name" /></div>
+            <div class="th" style="width:60px;height:60px;position:relative"><BagPic :src="l.image" :art="l.art" :tone="l.tone" :pattern="l.pattern" :alt="l.name" /></div>
             <div><b style="font-size:15px">{{ l.name }}</b><div class="hint">{{ l.color ? l.color + ' · ' : '' }}Qty {{ l.qty }}</div></div>
             <b style="font-size:15px">{{ money(l.price * l.qty) }}</b>
           </div>

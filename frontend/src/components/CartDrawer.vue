@@ -32,7 +32,7 @@ const empty = bagSVG('tote', '#a35a2c', 'Empty cart')
           </div>
           <div class="freebar okc" v-else style="margin-top:12px">You get free delivery on this order</div>
           <div class="line" v-for="l in cart.lines" :key="l.product_id + l.color">
-            <div class="th"><BagPic :src="l.image" :art="l.art" :tone="l.tone" :alt="l.name" /></div>
+            <div class="th"><BagPic :src="l.image" :art="l.art" :tone="l.tone" :pattern="l.pattern" :alt="l.name" /></div>
             <div>
               <a href="#" @click.prevent="go('/bag/' + l.slug)" style="font-weight:700;text-decoration:none">{{ l.name }}</a>
               <div class="muted" style="font-size:14px">{{ l.color ? l.color + ' · ' : '' }}{{ money(l.price) }}</div>
