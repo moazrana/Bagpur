@@ -1,0 +1,9 @@
+**/node_modules
+frontend/dist
+backend/vendor
+backend/.env
+backend/storage/logs/*
+backend/storage/app/public/*
+backend/storage/framework/*/*
+.git
+legacy

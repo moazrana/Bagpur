@@ -1,0 +1,56 @@
+# BagPur store: MySQL + Laravel (php-fpm) + nginx serving the Vue app.
+# Usage: cp .env.example .env, fill it in, then: docker compose up -d --build
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-bagpur}
+      MYSQL_USER: ${DB_USERNAME:-bagpur}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set DB_ROOT_PASSWORD in .env}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 10s
+      retries: 10
+
+  app:
+    build: { context: ., dockerfile: deploy/Dockerfile.app }
+    restart: unless-stopped
+    depends_on:
+      mysql: { condition: service_healthy }
+    environment:
+      APP_NAME: BagPur
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: ${APP_KEY:?set APP_KEY in .env}
+      APP_URL: ${APP_URL:-http://localhost}
+      LOG_CHANNEL: stderr
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-bagpur}
+      DB_USERNAME: ${DB_USERNAME:-bagpur}
+      DB_PASSWORD: ${DB_PASSWORD}
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@bagpur.pk}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
+    volumes:
+      - uploads:/var/www/backend/storage/app/public
+
+  web:
+    build: { context: ., dockerfile: deploy/Dockerfile.web }
+    restart: unless-stopped
+    depends_on: [app]
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3010}:80"
+    volumes:
+      - uploads:/var/www/storage:ro
+
+volumes:
+  mysql-data:
+  uploads:
