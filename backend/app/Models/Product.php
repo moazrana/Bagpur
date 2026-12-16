@@ -8,9 +8,13 @@ use Illuminate\Support\Str;
 
 class Product extends Model
 {
+    public const LINES = ['leather', 'local'];
+
+    public const PATTERNS = ['', 'ralli', 'ajrak', 'truck', 'jute', 'kilim'];
+
     protected $fillable = [
-        'name', 'slug', 'category', 'price', 'compare_price', 'stock', 'description', 'materials',
-        'dimensions', 'colors', 'features', 'art', 'tone', 'is_featured', 'is_premium', 'is_active',
+        'name', 'slug', 'category', 'line', 'price', 'compare_price', 'stock', 'description', 'materials',
+        'dimensions', 'colors', 'features', 'art', 'tone', 'pattern', 'is_featured', 'is_premium', 'is_active',
     ];
 
     protected function casts(): array
@@ -51,6 +55,7 @@ class Product extends Model
             'name' => $this->name,
             'slug' => $this->slug,
             'category' => $this->category,
+            'line' => $this->line ?: 'leather',
             'price' => $this->price,
             'compare_price' => $this->compare_price,
             'stock' => $this->stock,
@@ -61,6 +66,7 @@ class Product extends Model
             'features' => $this->features ?? [],
             'art' => $this->art,
             'tone' => $this->tone,
+            'pattern' => $this->pattern ?: '',
             'is_featured' => $this->is_featured,
             'is_premium' => $this->is_premium,
             'is_active' => $this->is_active,

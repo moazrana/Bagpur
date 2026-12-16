@@ -23,9 +23,12 @@ class ShopController extends Controller
         if ($c = $request->query('category')) {
             $c === 'Premium' ? $q->where('is_premium', true) : $q->where('category', $c);
         }
+        if (in_array($l = $request->query('line'), ['leather', 'local'], true)) {
+            $q->where('line', $l);
+        }
         if ($s = trim((string) $request->query('q'))) {
             $q->where(fn ($w) => $w->where('name', 'like', "%$s%")->orWhere('category', 'like', "%$s%")
-                ->orWhere('description', 'like', "%$s%")->orWhere('colors', 'like', "%$s%"));
+                ->orWhere('description', 'like', "%$s%")->orWhere('materials', 'like', "%$s%")->orWhere('colors', 'like', "%$s%"));
         }
         if ($request->filled('min')) {
             $q->where('price', '>=', (int) $request->query('min'));
@@ -54,7 +57,7 @@ class ShopController extends Controller
     {
         $p = Product::with('images')->where('is_active', true)->where('slug', $slug)->firstOrFail();
         $related = Product::with('images')->where('is_active', true)->where('id', '!=', $p->id)
-            ->orderByRaw('category = ? desc', [$p->category])->orderByDesc('is_featured')->limit(4)->get();
+            ->orderByRaw('line = ? desc', [$p->line])->orderByRaw('category = ? desc', [$p->category])->orderByDesc('is_featured')->limit(4)->get();
 
         return response()->json(['product' => $p->toPublic(), 'related' => $related->map->toPublic()]);
     }

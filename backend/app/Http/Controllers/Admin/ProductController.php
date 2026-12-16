@@ -30,6 +30,7 @@ class ProductController extends Controller
         return [
             'name' => 'required|string|max:120',
             'category' => 'nullable|string|max:60',
+            'line' => 'nullable|in:leather,local',
             'price' => 'required|integer|min:1|max:10000000',
             'compare_price' => 'nullable|integer|min:0|max:10000000',
             'stock' => 'required|integer|min:0|max:100000',
@@ -42,6 +43,7 @@ class ProductController extends Controller
             'features.*' => 'string|max:200',
             'art' => 'nullable|in:satchel,tote,backpack,crossbody,duffel,clutch',
             'tone' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            'pattern' => 'nullable|in:ralli,ajrak,truck,jute,kilim',
             'is_featured' => 'boolean',
             'is_premium' => 'boolean',
             'is_active' => 'boolean',
@@ -59,6 +61,8 @@ class ProductController extends Controller
         $d['features'] = array_values(array_filter(array_map('trim', $d['features'] ?? [])));
         $d['art'] = $d['art'] ?? 'satchel';
         $d['tone'] = $d['tone'] ?? '#8a4a26';
+        $d['line'] = $d['line'] ?? 'leather';
+        $d['pattern'] = $d['pattern'] ?? '';
 
         return $d;
     }
